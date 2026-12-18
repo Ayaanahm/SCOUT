@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scout"
+version = "0.1.0"
+description = "Supply-chain disruption risk scoring as a live service: scores every SKU and plant for next-week delivery shortfall, explains each score and replays a real FMCG supply chain day by day."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Ayaan Ahmed Qureshi"}]
+dependencies = ["numpy>=1.24", "pandas>=2.1", "scikit-learn>=1.3", "lightgbm>=4.0", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "httpx>=0.27"]
+
+[project.scripts]
+scout = "scout.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+scout = ["web/*", "web/fonts/*"]
+
+[tool.ruff]
+extend-exclude = ["data"]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

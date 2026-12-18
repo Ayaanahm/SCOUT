@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCOUT · supply-chain risk</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark"></span><b>SCOUT</b><span class="sub">next-week shortfall risk</span></div>
+  <div class="clock">
+    <div class="date" id="date">—</div>
+    <div class="track"><div id="progress"></div></div>
+    <div class="range" id="range"></div>
+  </div>
+  <div class="controls">
+    <button id="reset" title="Back to the first live day">⟲</button>
+    <button id="step" title="Next day">+1 day</button>
+    <button id="play" class="primary">Play</button>
+  </div>
+  <div class="record" id="record"></div>
+</header>
+
+<main>
+  <section class="board">
+    <div class="head">
+      <h2>SKUs most likely to fall short next week</h2>
+      <p>Chance that deliveries over the next 7 days cover less than 80% of orders. Click a row for the reasons.</p>
+    </div>
+    <div class="cols"><span>#</span><span>SKU</span><span>Risk</span><span></span><span title="Delivered vs ordered, last 7 days">7-day fill</span><span>Score, 3 wks</span></div>
+    <ol id="skus"></ol>
+    <p class="idle" id="idle"></p>
+  </section>
+
+  <section class="detail" id="detail">
+    <div class="who">
+      <div><div class="kicker" id="d-group"></div><h3 id="d-sku">—</h3><div class="plants" id="d-plants"></div></div>
+      <div class="big"><span id="d-risk">—</span><small>risk of a shortfall next week</small></div>
+    </div>
+    <p class="why" id="d-why"></p>
+    <h4>What moved this score <span class="legend"><i class="up"></i>raises risk <i class="down"></i>lowers risk</span></h4>
+    <div id="d-drivers" class="drivers"></div>
+    <h4>Orders and deliveries, last 6 weeks <span class="legend"><i class="ord"></i>ordered <i class="del"></i>delivered</span></h4>
+    <svg id="d-flow" class="chart" viewBox="0 0 560 150" preserveAspectRatio="none"></svg>
+    <h4>Its score each day, and what happened <span class="legend"><i class="dot full"></i>fell short <i class="dot"></i>did not</span></h4>
+    <svg id="d-hist" class="chart" viewBox="0 0 560 140" preserveAspectRatio="none"></svg>
+  </section>
+
+  <section class="plants-panel">
+    <div class="head"><h2>Plants</h2><p>Average risk of each plant's SKUs, weighted by recent orders. Click one to highlight its SKUs.</p></div>
+    <div id="plants" class="grid"></div>
+    <div class="scale"><span>lower</span><i></i><span>higher</span></div>
+  </section>
+</main>
+<footer>Replaying real daily data from an FMCG supply chain (SupplyGraph, Jan to Aug 2023) as if each day were today. The model only sees what was known that morning and retrains weekly.</footer>
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

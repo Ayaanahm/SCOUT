@@ -1,0 +1,6 @@
+data/supplygraph/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+reports/*.tmp

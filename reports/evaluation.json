@@ -1,0 +1,180 @@
+{
+ "fold_len_days": 21,
+ "tuning_folds": [
+  120,
+  141
+ ],
+ "holdout_folds": [
+  162,
+  183
+ ],
+ "tuning": {
+  "rows": 1191,
+  "skus": 29,
+  "days": 42,
+  "shortfall_rate": 0.26,
+  "metrics": {
+   "scout": {
+    "roc_auc": 0.759,
+    "pr_auc": 0.54,
+    "brier": 0.161,
+    "top5_precision": 0.471
+   },
+   "boosted": {
+    "roc_auc": 0.751,
+    "pr_auc": 0.498,
+    "brier": 0.165,
+    "top5_precision": 0.457
+   },
+   "persistence": {
+    "roc_auc": 0.535,
+    "pr_auc": 0.27,
+    "brier": 0.245,
+    "top5_precision": 0.286
+   },
+   "base_rate": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.32,
+    "brier": 0.191,
+    "top5_precision": 0.26
+   }
+  }
+ },
+ "holdout": {
+  "rows": 1211,
+  "skus": 29,
+  "days": 42,
+  "shortfall_rate": 0.259,
+  "metrics": {
+   "scout": {
+    "roc_auc": 0.642,
+    "pr_auc": 0.391,
+    "brier": 0.19,
+    "top5_precision": 0.4
+   },
+   "boosted": {
+    "roc_auc": 0.654,
+    "pr_auc": 0.401,
+    "brier": 0.185,
+    "top5_precision": 0.429
+   },
+   "persistence": {
+    "roc_auc": 0.433,
+    "pr_auc": 0.259,
+    "brier": 0.261,
+    "top5_precision": 0.286
+   },
+   "base_rate": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.32,
+    "brier": 0.192,
+    "top5_precision": 0.259
+   }
+  },
+  "gap_95ci": {
+   "scout_vs_base_rate": {
+    "roc_auc": [
+     0.084,
+     0.197
+    ],
+    "pr_auc": [
+     -0.009,
+     0.154
+    ],
+    "top5_precision": [
+     0.082,
+     0.249
+    ]
+   },
+   "scout_vs_persistence": {
+    "roc_auc": [
+     0.136,
+     0.275
+    ],
+    "pr_auc": [
+     0.087,
+     0.185
+    ],
+    "top5_precision": [
+     0.05,
+     0.244
+    ]
+   },
+   "scout_vs_boosted": {
+    "roc_auc": [
+     -0.041,
+     0.018
+    ],
+    "pr_auc": [
+     -0.04,
+     0.023
+    ],
+    "top5_precision": [
+     -0.08,
+     0.025
+    ]
+   }
+  },
+  "calibration": [
+   {
+    "bin": "(-0.001, 0.1]",
+    "n": 145,
+    "predicted": 0.079,
+    "actual": 0.103
+   },
+   {
+    "bin": "(0.1, 0.2]",
+    "n": 403,
+    "predicted": 0.148,
+    "actual": 0.203
+   },
+   {
+    "bin": "(0.2, 0.3]",
+    "n": 248,
+    "predicted": 0.249,
+    "actual": 0.258
+   },
+   {
+    "bin": "(0.3, 0.4]",
+    "n": 167,
+    "predicted": 0.35,
+    "actual": 0.287
+   },
+   {
+    "bin": "(0.4, 0.5]",
+    "n": 103,
+    "predicted": 0.443,
+    "actual": 0.291
+   },
+   {
+    "bin": "(0.5, 0.6]",
+    "n": 52,
+    "predicted": 0.55,
+    "actual": 0.462
+   },
+   {
+    "bin": "(0.6, 0.8]",
+    "n": 56,
+    "predicted": 0.694,
+    "actual": 0.554
+   },
+   {
+    "bin": "(0.8, 1.0]",
+    "n": 37,
+    "predicted": 0.881,
+    "actual": 0.541
+   }
+  ]
+ },
+ "excluded_skus": {
+  "POP015K": "deliveries are 0% of orders over the whole period",
+  "SO0005L04P": "deliveries are 8% of orders over the whole period",
+  "SO0002L09P": "deliveries are 0% of orders over the whole period",
+  "SO0001L12P": "deliveries are 0% of orders over the whole period",
+  "POP001L12P.1": "no plant listed",
+  "ATPPCH5X5K": "deliveries are 0% of orders over the whole period",
+  "ATPA1K24P": "deliveries are 0% of orders over the whole period",
+  "MAPA1K24P": "deliveries are 0% of orders over the whole period",
+  "EEA500G12P": "deliveries are 0% of orders over the whole period"
+ }
+}
